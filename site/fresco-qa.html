@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Menú seguro para alérgicos: pruebas de caja negra | Basilio Montes</title>
+<meta content="Proyecto de QA sobre Fresco: análisis, pruebas exploratorias, automatización con Playwright, CI y monitorización." name="description"/>
+<meta content="Menú seguro para alérgicos: pruebas de caja negra" property="og:title"/>
+<meta content="Análisis, pruebas exploratorias, automatización con Playwright, CI y monitorización." property="og:description"/>
+<meta content="article" property="og:type"/>
+<meta content="es_ES" property="og:locale"/>
+<meta content="#FFFEF5" name="theme-color"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<link crossorigin="" href="https://api.fontshare.com" rel="preconnect"/>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&amp;display=swap" rel="stylesheet"/>
+<link href="styles.css" rel="stylesheet"/>
+</head>
+<body class="case" id="inicio">
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="top-bar">
+<div class="top">
+<a class="me" href="index.html">
+<span aria-hidden="true" class="avatar"><img alt="" height="40" onerror="this.remove()" src="foto.jpg" width="40"/><span class="initials">BM</span></span>
+<span class="me-name shown">Basilio Montes</span>
+</a>
+<a class="btn" href="index.html#proyectos">Volver a los retos</a>
+</div>
+</header>
+<main id="contenido">
+<section aria-labelledby="titulo">
+<div class="section-head">
+<p class="role">Proyecto del Dojo Agentic Quality Engineer, UPEX Galaxy</p>
+<h1 id="titulo">Menú semanal seguro para alérgicos</h1>
+<p>Pruebas de caja negra sobre Fresco, mi planificador de menús semanales: el menú debe excluir los alérgenos declarados y respetar la dieta.</p>
+</div>
+<ul class="actions">
+<li><a class="btn btn-primary" href="https://github.com/BasiMontes/fresco-qa" rel="noopener" target="_blank">Ver el repositorio</a></li>
+<li><a class="btn" href="https://basimontes.github.io/fresco-qa/" rel="noopener" target="_blank">Ver los resultados</a></li>
+<li><a class="btn" href="https://github.com/BasiMontes/fresco-qa/actions/workflows/tests.yml" rel="noopener" target="_blank">Ver la pipeline</a></li>
+</ul>
+</section>
+
+<section aria-labelledby="contexto">
+<div class="section-head"><h2 id="contexto">Contexto</h2></div>
+<div class="summary card">
+<dl>
+<div><dt>Aplicación</dt><dd>Fresco, un planificador de menús semanales para familias, probado como caja negra</dd></div>
+<div><dt>Funcionalidad</dt><dd>Menú semanal que excluye los alérgenos declarados y respeta la dieta</dd></div>
+<div><dt>Rol</dt><dd>QA: análisis, pruebas exploratorias, automatización, CI y monitorización</dd></div>
+<div><dt>Duración</dt><dd>Del 18 al 25 de noviembre de 2026, 8 días</dd></div>
+<div><dt>Tecnologías</dt><dd>Playwright, TypeScript, Bun, arquitectura KATA, zod, GitHub Actions y Supabase en local</dd></div>
+</dl>
+</div>
+<p class="next">La funcionalidad no tenía historia ni especificación, así que derivé los criterios de aceptación del propio producto: 11 criterios más uno de seguridad.</p>
+</section>
+
+<section aria-labelledby="analisis">
+<div class="section-head"><h2 id="analisis">Fase 1: análisis</h2></div>
+<ul class="points">
+<li>Un plan de pruebas con alcance, riesgos, personas y técnicas de diseño: particiones de equivalencia, valores límite, tablas de decisión y transición de estados.</li>
+<li>18 casos de prueba, cada uno atado a un criterio y a una prioridad.</li>
+<li>Una matriz de trazabilidad que relaciona cada criterio con sus casos, sus comprobaciones automatizadas y los defectos encontrados, y muestra los huecos.</li>
+</ul>
+</section>
+
+<section aria-labelledby="exploratorias">
+<div class="section-head"><h2 id="exploratorias">Fase 2: pruebas exploratorias</h2></div>
+<ul class="points">
+<li>Tres informes de sesión: base de datos, interfaz y API.</li>
+<li>11 defectos registrados en Jira con su gravedad y su nivel de evidencia, algunos todavía sin confirmar con el product owner, más un hallazgo descartado por ser comportamiento previsto.</li>
+<li>Dos ejemplos: una dieta vegana que guarda en silencio alérgenos que el usuario no eligió, y un menú que supera el presupuesto semanal sin mostrar ningún aviso.</li>
+</ul>
+</section>
+
+<section aria-labelledby="automatizacion">
+<div class="section-head"><h2 id="automatizacion">Fase 3: automatización, CI/CD y monitorización</h2></div>
+<div class="summary card">
+<dl>
+<div><dt>UI</dt><dd>6 pruebas</dd></div>
+<div><dt>API</dt><dd>33 casos automatizados en 12 ficheros, con el esquema de las respuestas validado</dd></div>
+<div><dt>Cobertura</dt><dd>11 de los 18 casos de prueba tienen automatización</dd></div>
+<div><dt>CI</dt><dd>64 de 64 pasan sobre una base de datos limpia, sin ninguno saltado (incluye 3 pasos de preparación y limpieza)</dd></div>
+<div><dt>Cada noche</dt><dd>Los tests también corren de forma programada a las 03:00 UTC</dd></div>
+<div><dt>Monitor</dt><dd>4 comprobaciones sobre staging, programadas cada 30 minutos</dd></div>
+</dl>
+</div>
+<p class="next">Los tests no comparten estado: cada uno crea y borra su propio menú, restaura el perfil que modificó y respeta el límite del producto de cinco generaciones de menú por usuario y hora.</p>
+</section>
+
+<section aria-labelledby="aprendizajes">
+<div class="section-head"><h2 id="aprendizajes">Aprendizajes</h2></div>
+<ul class="points">
+<li>La primera ejecución de CI sobre una base de datos vacía falló 2 de 43 tests. Una comprobación de aislamiento pasaba en local solo porque sesiones manuales anteriores habían dejado datos.</li>
+<li>Un <code>testIgnore</code> de Playwright definido en un proyecto reemplaza al global en lugar de sumarse, y dejó algunos ficheros sin ejecutarse en ningún proyecto.</li>
+<li>Una revisión encontró credenciales escritas en los ficheros del informe. La corrección se comprobó con un inicio de sesión real y cero ficheros sensibles, y la página de resultados publicada es un resumen, no el informe completo.</li>
+<li>Añadir un test más que pide menús hizo fallar la CI con un 429 en otro test: el límite por usuario y hora es un recurso compartido que hay que presupuestar antes de escribir tests nuevos.</li>
+<li>Un test limitado por la cuota no debe dar «pasado»: en local se informa como «no ejecutado» y en CI como fallo.</li>
+</ul>
+</section>
+
+<section aria-labelledby="reflexion">
+<div class="section-head"><h2 id="reflexion">Reflexión personal</h2></div>
+<p class="prose">Probar mi propio producto como caja negra, solo por su interfaz y su API, me enseñó que un test es tan bueno como el estado en el que corre: la primera ejecución de CI sobre una base limpia falló porque un test había pasado en local gracias a datos de sesiones manuales anteriores. Lo más valioso no fueron los 12 hallazgos registrados, sino decidir cuáles eran de verdad defectos: separar lo que hace el producto de lo que dice el requisito (BUG-01, BUG-04) me obligó a dejar por escrito los criterios de aceptación. AC-4, AC-6 y AC-7 se cerraron tarde y cada uno acabó en un test nuevo o en un defecto nuevo, así que la próxima vez haría esas preguntas antes de automatizar. Cuando el inicio de sesión de staging quedó bloqueado por un captcha, montar una pila local mantuvo los tests honestos y repetibles, en lugar de saltarme la protección.</p>
+</section>
+</main>
+<footer class="foot">
+<p class="foot-copy">© 2026 Basilio Montes Castaño. Sevilla.</p>
+<ul class="foot-links">
+<li><a href="https://www.linkedin.com/in/basilio-montes-castano/" rel="noopener" target="_blank">LinkedIn</a></li>
+<li><a href="https://github.com/BasiMontes" rel="noopener" target="_blank">GitHub</a></li>
+<li><a href="#inicio">Volver arriba</a></li>
+</ul>
+</footer>
+</body>
+</html>

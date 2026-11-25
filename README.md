@@ -1,6 +1,6 @@
 # Web personal de Basilio Montes
 
-Web de una sola página (HTML y CSS, sin frameworks) publicada en GitHub Pages. Como soy QA, la web tiene su propia suite de pruebas: **no se publica ningún cambio si las pruebas fallan**.
+Web personal (una portada y una página de caso, en HTML y CSS sin frameworks) publicada en GitHub Pages. Como soy QA, la web tiene su propia suite de pruebas: **no se publica ningún cambio si las pruebas fallan**.
 
 ## Qué se prueba y por qué
 
@@ -21,6 +21,7 @@ Web de una sola página (HTML y CSS, sin frameworks) publicada en GitHub Pages. 
 | No hay scroll horizontal | Que nada se salga de la pantalla en móvil. |
 | Pasa la revisión de accesibilidad WCAG 2.1 AA | Contraste, nombres accesibles, estructura (con axe-core). |
 | Respeta a quien prefiere menos movimiento | Que la animación del mapa se desactive con `prefers-reduced-motion`. |
+| El proyecto del Dojo se abre desde la portada, y su página tiene enlaces seguros, sin scroll horizontal y accesible | Que la página de caso no se rompa ni quede huérfana. |
 
 Todas se ejecutan en escritorio (Chrome) y en móvil (Pixel 7).
 
@@ -44,7 +45,7 @@ El workflow `.github/workflows/pages.yml` ejecuta las pruebas en cada push y pul
 ## Estructura
 
 ```
-site/          la web (index.html, styles.css, favicon.svg)
+site/          la web (index.html, fresco-qa.html, styles.css, favicon.svg)
 tests/         las pruebas de Playwright
 .github/       el workflow que prueba y publica
 ```

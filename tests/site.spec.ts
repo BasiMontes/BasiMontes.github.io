@@ -149,3 +149,38 @@ test('respeta a quien prefiere menos movimiento', async ({ page }) => {
     .evaluate((el) => getComputedStyle(el).animationName);
   expect(animation).toBe('none');
 });
+
+test('el proyecto del Dojo se abre desde la portada', async ({ page }) => {
+  await page.getByRole('link', { name: 'Leer el caso completo' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Menú semanal seguro para alérgicos');
+});
+
+test.describe('página del proyecto del Dojo', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/fresco-qa.html');
+  });
+
+  test('los enlaces externos usan https y abren de forma segura', async ({ page }) => {
+    const external = await page.locator('a[href^="http"]').all();
+    expect(external.length).toBeGreaterThan(0);
+    for (const link of external) {
+      await expect(link).toHaveAttribute('href', /^https:\/\//);
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', /noopener/);
+    }
+  });
+
+  test('no hay scroll horizontal', async ({ page }) => {
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow, 'la página es más ancha que la pantalla').toBeLessThanOrEqual(0);
+  });
+
+  test('pasa la revisión de accesibilidad WCAG 2.1 AA', async ({ page }) => {
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+      .analyze();
+    expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+  });
+});
