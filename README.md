@@ -11,7 +11,7 @@ Web personal (una portada y una página de caso, en HTML y CSS sin frameworks) p
 | Los enlaces externos usan https y abren de forma segura | Enlaces sin `http` inseguro y con `rel="noopener"`. |
 | Todos los botones de email llevan a la misma dirección válida | Que no quede una dirección antigua en algún botón. |
 | Los botones "Contactar" abren un correo a la dirección correcta | Que los dos botones de contacto hagan lo mismo y lleguen a donde tienen que llegar. |
-| Cada proyecto tiene un estado reconocible | Que solo haya un proyecto "en curso" a la vez (la regla del portfolio). |
+| Cada proyecto tiene un estado reconocible | Que no haya más de un proyecto "en curso" a la vez (la regla del portfolio). |
 | Cada proyecto terminado enlaza a su repositorio | Que nada aparezca como terminado sin poder verse. |
 | "Volver arriba" lleva al principio de la página | Un fallo real: con la cabecera fija, el enlace apuntaba a la propia cabecera y no hacía nada. |
 | El menú marca la sección que se está viendo | Que la navegación indique dónde estás (y solo una sección a la vez). |

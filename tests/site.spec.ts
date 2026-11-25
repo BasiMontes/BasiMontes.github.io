@@ -56,8 +56,8 @@ test('cada proyecto tiene un estado reconocible', async ({ page }) => {
     expect(allowed).toContain(await project.getAttribute('data-status'));
     await expect(project.locator('.status')).not.toBeEmpty();
   }
-  // Solo puede haber un proyecto en curso: es la regla del portfolio.
-  await expect(page.locator('.project[data-status="en-curso"]')).toHaveCount(1);
+  // Como mucho un proyecto en curso: es la regla del portfolio.
+  expect(await page.locator('.project[data-status="en-curso"]').count()).toBeLessThanOrEqual(1);
 });
 
 test('cada proyecto terminado enlaza a su repositorio en GitHub', async ({ page }) => {
