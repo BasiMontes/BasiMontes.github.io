@@ -55,6 +55,46 @@
 <p class="next">La funcionalidad no tenía historia ni especificación, así que derivé los criterios de aceptación del propio producto: 11 criterios más uno de seguridad.</p>
 </section>
 
+<section aria-labelledby="personas">
+<div class="section-head">
+<h2 id="personas">Tres personas, tres riesgos</h2>
+<p>Cada perfil pone a prueba una parte distinta de la promesa del producto.</p>
+</div>
+<ul class="persona-list">
+<li class="persona card">
+<h3>Familia de cuatro</h3>
+<p class="profile">2 adultos y 2 niños · sin alergias · quiere reducir desperdicio</p>
+<p class="pool"><strong>658</strong> de 658 recetas disponibles</p>
+<dl>
+<div><dt>Riesgo</dt><dd>Que la lista de la compra no escale a cuatro personas.</dd></div>
+<div><dt>Automatizado</dt><dd>En interfaz, como perfil sin restricciones: semana de 21 huecos sin repetir comida ni cena.</dd></div>
+<div><dt>Pendiente</dt><dd>El escalado de la lista todavía no está comprobado.</dd></div>
+</dl>
+</li>
+<li class="persona card">
+<h3>Pareja con alergia al huevo</h3>
+<p class="profile">2 adultos · alérgeno: huevo</p>
+<p class="pool"><strong>562</strong> de 658 recetas disponibles</p>
+<dl>
+<div><dt>Riesgo</dt><dd>Que el menú incluya una receta con huevo.</dd></div>
+<div><dt>Automatizado</dt><dd>En API e interfaz: el menú generado no contiene recetas etiquetadas con huevo.</dd></div>
+<div><dt>Hallazgo</dt><dd>Una receta sin huevo se muestra con una foto de huevos cocidos.</dd></div>
+</dl>
+</li>
+<li class="persona card">
+<h3>Joven vegano y sin lactosa</h3>
+<p class="profile">1 adulto · quiere ahorrar · presupuesto de 35&nbsp;€</p>
+<p class="pool"><strong>267</strong> de 658 recetas disponibles</p>
+<dl>
+<div><dt>Riesgo</dt><dd>Que dos dietas combinadas dejen pasar una receta que no cumple.</dd></div>
+<div><dt>Automatizado</dt><dd>En API e interfaz: las recetas del menú cumplen las dos dietas.</dd></div>
+<div><dt>Hallazgos</dt><dd>Se guarda el alérgeno sulfitos sin elegirlo. El menú se estima en 94,95&nbsp;€ y no avisa de que supera el presupuesto.</dd></div>
+</dl>
+</li>
+</ul>
+<p class="next">Las recetas disponibles son las de una sola ejecución en una copia local del producto.</p>
+</section>
+
 <section aria-labelledby="analisis">
 <div class="section-head"><h2 id="analisis">Fase 1: análisis</h2></div>
 <ul class="points">
@@ -69,7 +109,6 @@
 <ul class="points">
 <li>Tres informes de sesión: base de datos, interfaz y API.</li>
 <li>11 defectos registrados en Jira con su gravedad y su nivel de evidencia, algunos todavía sin confirmar con el product owner, más un hallazgo descartado por ser comportamiento previsto.</li>
-<li>Dos ejemplos: una dieta vegana que guarda en silencio alérgenos que el usuario no eligió, y un menú que supera el presupuesto semanal sin mostrar ningún aviso.</li>
 </ul>
 </section>
 
