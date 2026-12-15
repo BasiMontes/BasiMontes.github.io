@@ -26,7 +26,7 @@ Web personal (una portada y dos páginas, en HTML y CSS sin frameworks) publicad
 | Los conteos, dimensiones, filtros y fuentes de resultados coinciden con `data.json` | Que la página no invente ni desincronice cifras. |
 | El JSON de resultados cuadra, tiene procedencia y no filtra rutas locales | Que cada cifra se pueda rastrear hasta un commit, y que un artefacto no publique rutas del equipo. |
 
-Todas se ejecutan en escritorio (Chrome) y en móvil (Pixel 7).
+Las pruebas de interfaz se ejecutan en escritorio (Chrome) y en móvil (Pixel 7); las del generador y el contrato, en Node.
 
 **Decisión:** no compruebo que LinkedIn o GitHub respondan. Esos sitios bloquean peticiones automáticas y la prueba fallaría por motivos ajenos a la web. Compruebo lo que sí depende de mí: el formato y la seguridad de los enlaces.
 
