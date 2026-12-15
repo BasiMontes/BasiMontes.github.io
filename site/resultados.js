@@ -52,6 +52,11 @@ function fixed(value) {
   return fixedFormat.format(value);
 }
 
+function pValue(value) {
+  if (value > 0 && value < 0.0001) return '< 0,0001';
+  return fixed(value);
+}
+
 function duration(ms) {
   if (ms >= 1000) return `${decimalFormat.format(ms / 1000)} s`;
   return `${numberFormat.format(Math.round(ms))} ms`;
@@ -307,13 +312,13 @@ function gate(gateData) {
       el('div', { class: 'gate-verdict' }, [
         el('span', { class: 'delta' }, delta),
         badge(label, kind),
-        el('p', {}, `p = ${fixed(gateData.z_test.p_value)}`),
+        el('p', {}, `p = ${pValue(gateData.z_test.p_value)}`),
       ]),
       side('Nuevo', gateData.new),
     ]),
     el('dl', { class: 'gate-stats' }, [
       el('div', {}, [el('dt', {}, 'Confianza'), el('dd', {}, pct(gateData.confidence_level * 100))]),
-      el('div', {}, [el('dt', {}, 'p-valor'), el('dd', {}, fixed(gateData.z_test.p_value))]),
+      el('div', {}, [el('dt', {}, 'p-valor'), el('dd', {}, pValue(gateData.z_test.p_value))]),
       el('div', {}, [el('dt', {}, 'z'), el('dd', {}, fixed(gateData.z_test.z_score))]),
       el('div', {}, [el('dt', {}, 'IC de la diferencia'), el('dd', {}, `${fixed(gateData.z_test.ci[0])} – ${fixed(gateData.z_test.ci[1])}`)]),
       el('div', {}, [el('dt', {}, 'Regresiones'), el('dd', {}, gateData.regressions)]),
