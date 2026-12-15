@@ -40,14 +40,19 @@ El generador es la única pieza que conoce las rutas de los otros repos. La pág
 - Modo `--check`: valida el `data.json` existente contra el esquema y contra los artefactos, sin escribir.
 - Falla con código distinto de 0 y no escribe nada si falta un campo obligatorio, un archivo o un commit.
 - Lista blanca de artefactos en `scripts/results.config.json`:
-  - B: `live-008` y `live-008-r3` de `runs/`.
-  - C: `reports/increment-1_results.json` y `reports/ci_regression_report.json`.
+  - B: `evidence/live-008` y `evidence/live-008-r3`.
+  - C: `evidence/increment-1_simulated_results.json` y `evidence/ci_regression_report.json`.
 - Determinismo: orden estable, números redondeados (tasas a 2 decimales, p-valor a 4, latencias a 1), `generated_at` = máximo `updated_at`/`finished_at` de los artefactos incluidos. Regenerar sin cambios produce el mismo JSON.
-- Procedencia por bloque: `{repo, commit, path}`. El commit se obtiene con `git -C <repo> rev-parse HEAD`; si el repo está sucio, se añade `dirty: true` y la UI lo advierte.
+- Procedencia por bloque: `{repo, commit, path, url}`. El commit se obtiene con `git -C <repo> rev-parse HEAD`; si el repo está sucio, se añade `dirty: true` y la UI lo advierte. La URL apunta al archivo en GitHub en ese commit.
 
-### Preparación de datos en C
+### Evidencia publicada
 
-Antes de implementar el generador se ejecuta una vez el gate real de C contra el mock SUT y se commitea `reports/ci_regression_report.json` en `AI-Testing-Evaluation`. Ese reporte es la fuente del panel del gate. No se inventan cifras.
+`runs/` (B) y `reports/` (C) están ignorados por git. Por eso cada repo publica un directorio `evidence/` con snapshots curados y saneados:
+
+- B (`4ecbef9`): `evidence/live-008/` y `evidence/live-008-r3/`, con `run`, `analysis`, `selection`, `plan`, `diff`, `execution`, `decisions`, `failure_analysis` y `report.md`. Fuera: stdout/stderr, parches, contexto de código y salidas crudas del modelo. Rutas absolutas → `<repo>`/`<home>`.
+- C (`2998719`): `evidence/increment-1_simulated_results.json` (fake-adapter, marcado como simulado) y `evidence/ci_regression_report.json` (gate real contra el mock SUT).
+
+Ambos `evidence/README.md` documentan la regla de curaduría. El generador lee de ahí y verifica el commit que publicó cada snapshot.
 
 ## 3. Contrato de datos (`schema_version: 1`)
 
@@ -63,17 +68,19 @@ Antes de implementar el generador se ejecuta una vez el gate real de C contra el
         "stage": "diagnose",
         "created_at": "2026-12-10T...",
         "updated_at": "2026-12-14T...",
-        "model": "gemini-3.1-flash-lite",
-        "calls": 3,
-        "tokens": 64767,
+        "models": ["gemini-3.1-flash-lite", "gemini-3.6-flash"],
+        "calls": 11,
+        "tokens": 92236,
         "cost_usd": 0.0,
-        "latency_ms": 13359,
+        "latency_ms": 227888,
         "requirement": {
-          "title": "REQ-1 — Allergy-safe weekly menu",
+          "id": "REQ-1",
+          "title": "Allergy-safe weekly menu",
           "summary": "As a person with food restrictions...",
           "acceptance_criteria": ["AC-1: ...", "AC-2: ..."]
         },
         "scenarios": [{"id": "SC-1", "title": "Verify allergen exclusion", "type": "happy_path", "risk": "high"}],
+        "selected_scenarios": ["SC-1", "SC-2"],
         "plan": [{"id": "TC-101", "scenario_ref": "SC-1", "title": "..."}],
         "specs": ["tests/e2e/menu-safety/menuSafety.test.ts"],
         "execution": {"passed": false, "exit_code": 1, "duration_ms": 7000},
@@ -83,13 +90,13 @@ Antes de implementar el generador se ejecuta una vez el gate real de C contra el
               "test": "tests/e2e/menu-safety/menuSafety.test.ts",
               "category": "test_defect",
               "summary": "...",
-              "evidence": ["..."],
+              "evidence": [{"text": "...", "truncated": false}],
               "premises": [{"claim": "...", "source": "spec", "verified": false}]
             }
           ],
           "open_questions": ["..."]
         },
-        "source": {"repo": "Agentic-QA-System", "commit": "b6f4e31", "path": "runs/live-gemini-2026-12-10/live-008", "dirty": false}
+        "source": {"repo": "Agentic-QA-System", "commit": "4ecbef9", "path": "evidence/live-008", "url": "https://github.com/BasiMontes/Agentic-QA-System/tree/4ecbef9/evidence/live-008", "dirty": false}
       }
     ],
     "case_study": {
@@ -106,6 +113,7 @@ Antes de implementar el generador se ejecuta una vez el gate real de C contra el
         "label": "Checks deterministas",
         "simulated": true,
         "adapter": "fake-adapter",
+        "dataset": "datasets/increment_1.jsonl",
         "total_cases": 30,
         "passed": 24,
         "failed": 6,
@@ -121,40 +129,43 @@ Antes de implementar el generador se ejecuta una vez el gate real de C contra el
             "failed_checks": [{"name": "keyword_relevance", "detail": "...", "evidence": "...", "truncated": false}]
           }
         ],
-        "source": {"repo": "AI-Testing-Evaluation", "commit": "d8ffed2", "path": "reports/increment-1_results.json", "dirty": false}
+        "source": {"repo": "AI-Testing-Evaluation", "commit": "2998719", "path": "evidence/increment-1_simulated_results.json", "url": "https://github.com/BasiMontes/AI-Testing-Evaluation/blob/2998719/evidence/increment-1_simulated_results.json", "dirty": false}
       }
     ],
     "gate": {
       "confidence_level": 0.95,
-      "baseline": {"name": "increment-1", "passed": 30, "total": 30, "pass_rate": 100.0, "ci": [0.886, 1.0]},
-      "new": {"name": "increment-1", "passed": 30, "total": 30, "pass_rate": 100.0, "ci": [0.886, 1.0]},
+      "baseline": {"name": "increment-1", "passed": 30, "total": 30, "pass_rate": 100.0, "ci": [0.8865, 1.0]},
+      "new": {"name": "increment-1", "passed": 30, "total": 30, "pass_rate": 100.0, "ci": [0.8865, 1.0]},
       "delta_points": 0.0,
       "z_test": {"z_score": 0.0, "p_value": 1.0, "diff": 0.0, "ci": [0.0, 0.0], "is_significant": false},
       "decision": "ok",
       "regressions": 0,
-      "source": {"repo": "AI-Testing-Evaluation", "commit": "d8ffed2", "path": "reports/ci_regression_report.json", "dirty": false}
+      "improvements": 0,
+      "source": {"repo": "AI-Testing-Evaluation", "commit": "2998719", "path": "evidence/ci_regression_report.json", "url": "https://github.com/BasiMontes/AI-Testing-Evaluation/blob/2998719/evidence/ci_regression_report.json", "dirty": false}
     },
     "bridge": {
       "adapter": "ProjectBAdapter",
       "contract": "uv run qa <stage> <run-id>",
-      "source": {"repo": "AI-Testing-Evaluation", "commit": "d8ffed2", "path": "src/ai_testing_eval/runner/adapter_project_b.py", "dirty": false},
-      "note": "El puente existe y está probado, pero todavía no hay una puntuación cross-project publicada."
+      "source": {"repo": "AI-Testing-Evaluation", "commit": "a745cae", "path": "src/ai_testing_eval/runner/adapter_project_b.py", "url": "https://github.com/BasiMontes/AI-Testing-Evaluation/blob/a745cae/src/ai_testing_eval/runner/adapter_project_b.py", "dirty": false},
+      "note": "El adaptador existe en código, pero todavía no hay una puntuación cross-project publicada."
     }
   },
   "limits": [
     "30 casos por ejecución: una caída de 1 o 2 casos no alcanza significancia al 95%.",
-    "El adaptador simulado se etiqueta como tal; no representa un modelo real.",
-    "Las ejecuciones de B usan modelos gratuitos; el coste mostrado es 0."
+    "La evaluación de C usa un adaptador simulado; no representa a un modelo real.",
+    "Las ejecuciones de B usan modelos gratuitos; el coste mostrado es 0.",
+    "Los artefactos se publican como snapshots en evidence/; runs/ y reports/ no se versionan."
   ]
 }
 ```
 
 Reglas adicionales:
 
-- El generador normaliza los contratos de origen al contrato de la página: `analysis.scenarios.scenarios[]` → `scenarios[]`, `acceptance_criteria[{id,text}]` → `["AC-1: ..."]`, `baseline_ci.lower/upper` → `ci: [lower, upper]`, `z_test.z_score` se conserva.
+- El generador normaliza los contratos de origen al contrato de la página: `analysis.scenarios.scenarios[]` → `scenarios[]`, `acceptance_criteria[{id,text}]` → `["AC-1: ..."]`, `baseline_ci.lower/upper` → `ci: [lower, upper]`, `z_test.z_score` se conserva. `run.calls[].model` se agrega en una lista ordenada `models[]`.
+- La decisión del gate replica `run_ci_check` de C: bloquea solo si el diff es negativo y significativo; con regresiones no significativas devuelve `warn`; sin regresiones, `ok`.
 - Las dimensiones de C se agregan en el generador a partir de `results[]`; la página no calcula nada.
-- Evidencias de texto truncadas a 400 caracteres con `truncated: true`.
-- Listas ordenadas por id ascendente; dimensiones en orden alfabético.
+- Evidencias de texto truncadas a 400 caracteres; el campo pasa de `["texto"]` a `[{text, truncated}]`.
+- Listas ordenadas por id ascendente; dimensiones en orden alfabético; modelos en orden alfabético.
 - Ningún campo se deriva con aritmética en la página: todos los números vienen del JSON.
 - Si un artefacto de la lista blanca no existe, el generador falla; no se degrada en silencio.
 
@@ -177,7 +188,7 @@ Interacción:
 - Filtros de la tabla de casos con `aria-pressed` y contador visible.
 - `<details>` nativo para evidencia; sin JS para abrir/cerrar.
 - Sin animaciones más allá de transiciones de color; respeta `prefers-reduced-motion`.
-- Si `fetch('resultados/data.json')` falla, se muestra un párrafo con enlaces a los repos y el detalle del error en consola. Nunca una página en blanco.
+- Si `fetch('resultados/data.json')` falla, se muestra un aviso con el detalle del error y enlaces a los repos. Nunca una página en blanco ni cifras parciales.
 
 Estilo: reutiliza `styles.css` y sus tokens. `resultados.css` solo añade lo específico (tablas, pipeline, tarjetas de comparación). Tipografía y colores existentes; estados con texto además de color.
 
@@ -195,8 +206,9 @@ Estilo: reutiliza `styles.css` y sus tokens. `resultados.css` solo añade lo esp
 
 Generador:
 
-- `scripts/build-results.test.mjs` con `node:test` y fixtures en `scripts/__fixtures__/`.
+- `scripts/build-results.test.mjs` con `node:test`; cada prueba crea sus fixtures en un directorio temporal y lo borra al terminar.
 - Casos: contrato válido, campo obligatorio ausente, artefacto inexistente, truncado de evidencia, determinismo (dos ejecuciones → mismo JSON), `--check` detecta desactualización.
+- `scripts/data-contract.test.mjs` valida el `data.json` commiteado sin necesitar los repos de B y C: esquema, cuadres de totales, procedencia con commit, ausencia de rutas locales y secretos, y tamaño máximo.
 
 Página:
 
@@ -213,8 +225,8 @@ Página:
 
 CI del portfolio:
 
-- Paso previo a Playwright: `npm run check:results`.
-- `npm test` ejecuta también las pruebas del generador (`node --test`) y las de Playwright.
+- `npm test` ejecuta `npm run test:data` (pruebas del generador con fixtures y contrato del JSON commiteado) antes de Playwright.
+- `npm run check:results` no se ejecuta en CI: necesita los repos de B y C clonados al lado del portfolio, y CI solo tiene este repo. Es el paso local antes de commitear una regeneración; el contrato del JSON cubre en CI lo que no depende de los otros repos.
 
 ## 7. Despliegue
 
@@ -231,7 +243,7 @@ CI del portfolio:
 | Datos sintéticos presentados como reales | Campo `simulated` obligatorio y aviso visible |
 | Enlaces a rutas locales en un sitio público | La página muestra rutas y commits como texto; los enlaces van a los repos, no a `file://` |
 | Deriva entre JSON y página | Prueba que compara conteos renderizados con el JSON |
-| Página pesada | Lista blanca y truncado; límite de 200 KB verificado en la prueba del generador |
+| Página pesada | Lista blanca y truncado; límite de 200 KB verificado en la prueba de contrato |
 
 ## 9. Criterios de aceptación
 

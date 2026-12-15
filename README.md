@@ -1,6 +1,6 @@
 # Web personal de Basilio Montes
 
-Web personal (una portada y una página de caso, en HTML y CSS sin frameworks) publicada en GitHub Pages. Como soy QA, la web tiene su propia suite de pruebas: **no se publica ningún cambio si las pruebas fallan**.
+Web personal (una portada y dos páginas, en HTML y CSS sin frameworks) publicada en GitHub Pages. Como soy QA, la web tiene su propia suite de pruebas: **no se publica ningún cambio si las pruebas fallan**.
 
 ## Qué se prueba y por qué
 
@@ -22,6 +22,9 @@ Web personal (una portada y una página de caso, en HTML y CSS sin frameworks) p
 | Pasa la revisión de accesibilidad WCAG 2.1 AA | Contraste, nombres accesibles, estructura (con axe-core). |
 | Respeta a quien prefiere menos movimiento | Que la animación del mapa se desactive con `prefers-reduced-motion`. |
 | El proyecto del Dojo se abre desde la portada, y su página tiene enlaces seguros, sin scroll horizontal y accesible | Que la página de caso no se rompa ni quede huérfana. |
+| La página de resultados muestra las dos ejecuciones de B y el diagnóstico | Que la evidencia publicada no se quede en el JSON. |
+| Los conteos, dimensiones, filtros y fuentes de resultados coinciden con `data.json` | Que la página no invente ni desincronice cifras. |
+| El JSON de resultados cuadra, tiene procedencia y no filtra rutas locales | Que cada cifra se pueda rastrear hasta un commit, y que un artefacto no publique rutas del equipo. |
 
 Todas se ejecutan en escritorio (Chrome) y en móvil (Pixel 7).
 
@@ -38,6 +41,23 @@ npm test
 npm run serve       # la web en http://localhost:4173
 ```
 
+## Regenerar los resultados
+
+`site/resultados/data.json` se genera desde la evidencia publicada en los repos `Agentic-QA-System` y `AI-Testing-Evaluation`, que deben estar clonados junto a este:
+
+```
+~/Agentic-QA-System
+~/AI-Testing-Evaluation
+~/BasiMontes.github.io
+```
+
+```bash
+npm run build:results   # regenera el JSON
+npm run check:results   # falla si el JSON no coincide con la evidencia
+```
+
+En CI solo corre la prueba de contrato sobre el JSON commiteado: el despliegue no depende de los otros repos. Las rutas se pueden cambiar con `PROJECT_B_DIR` y `PROJECT_C_DIR`.
+
 ## Publicación
 
 El workflow `.github/workflows/pages.yml` ejecuta las pruebas en cada push y pull request. Solo si pasan, publica la carpeta `site/` en GitHub Pages. Requiere activar en el repositorio *Settings → Pages → Source: GitHub Actions*.
@@ -45,7 +65,8 @@ El workflow `.github/workflows/pages.yml` ejecuta las pruebas en cada push y pul
 ## Estructura
 
 ```
-site/          la web (index.html, fresco-qa.html, styles.css, favicon.svg)
+site/          la web (index.html, resultados.html, fresco-qa.html, estilos y datos)
+scripts/       el generador de resultados y sus pruebas
 tests/         las pruebas de Playwright
 .github/       el workflow que prueba y publica
 ```
