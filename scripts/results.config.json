@@ -1,0 +1,38 @@
+{
+  "project_b": {
+    "repo": "../Agentic-QA-System",
+    "runs": [
+      "evidence/live-008",
+      "evidence/live-008-r3"
+    ],
+    "case_study": {
+      "title": "El test que inventó los alérgenos",
+      "failed_run": "live-008",
+      "passed_run": "live-008-r3",
+      "body": "live-008 ejecutó un spec que declaraba cacahuete y gluten como alérgenos del perfil sin que el requisito los definiera. La ejecución falló y el diagnóstico lo clasificó como defecto del test, no del producto. live-008-r3 corrigió el spec para leer los alérgenos del perfil y la ejecución pasó."
+    }
+  },
+  "project_c": {
+    "repo": "../AI-Testing-Evaluation",
+    "evaluation": {
+      "path": "evidence/increment-1_simulated_results.json",
+      "label": "Checks deterministas",
+      "simulated": true
+    },
+    "gate": {
+      "path": "evidence/ci_regression_report.json"
+    },
+    "bridge": {
+      "path": "src/ai_testing_eval/runner/adapter_project_b.py",
+      "adapter": "ProjectBAdapter",
+      "contract": "uv run qa <stage> <run-id>",
+      "note": "El adaptador existe en código, pero todavía no hay una puntuación cross-project publicada."
+    }
+  },
+  "limits": [
+    "30 casos por ejecución: una caída de 1 o 2 casos no alcanza significancia al 95%.",
+    "La evaluación de C usa un adaptador simulado; no representa a un modelo real.",
+    "Las ejecuciones de B usan modelos gratuitos; el coste mostrado es 0.",
+    "Los artefactos se publican como snapshots en evidence/; runs/ y reports/ no se versionan."
+  ]
+}

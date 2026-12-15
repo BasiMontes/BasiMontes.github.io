@@ -4,7 +4,10 @@
   "description": "Web personal de Basilio Montes, con su propia suite de pruebas.",
   "scripts": {
     "serve": "http-server site -p 4173 -s",
-    "test": "playwright test",
+    "test": "npm run test:data && playwright test",
+    "test:data": "node --test scripts/*.test.mjs",
+    "build:results": "node scripts/build-results.mjs",
+    "check:results": "node scripts/build-results.mjs --check",
     "report": "playwright show-report"
   },
   "devDependencies": {
