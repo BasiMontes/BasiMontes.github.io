@@ -83,11 +83,16 @@ test('muestra un aviso si no puede cargar el JSON', async ({ page }) => {
   await expect(page.locator('#b-runs')).toBeHidden();
 });
 
-test('el portfolio enlaza a la página de resultados', async ({ page, isMobile }) => {
-  await page.goto('/');
-  if (isMobile) await page.getByRole('button', { name: 'Menú' }).click();
-  await page.getByRole('link', { name: 'Resultados', exact: true }).click();
-  await expect(page).toHaveURL(/\/resultados\.html$/);
+// La portada elige el idioma según el navegador: se fija el español para buscar el enlace por su texto.
+test.describe('desde el portfolio', () => {
+  test.use({ locale: 'es-ES' });
+
+  test('el menú enlaza a la página de resultados', async ({ page, isMobile }) => {
+    await page.goto('/');
+    if (isMobile) await page.locator('#menu').click();
+    await page.locator('#nav').getByRole('link', { name: 'Resultados', exact: true }).click();
+    await expect(page).toHaveURL(/\/resultados\.html$/);
+  });
 });
 
 test('sin violaciones de accesibilidad detectables por axe', async ({ page }) => {
