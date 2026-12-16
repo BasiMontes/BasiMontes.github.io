@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://basimontes.github.io/sitemap.xml
