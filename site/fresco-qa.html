@@ -10,34 +10,36 @@
 <meta content="Análisis, pruebas exploratorias, automatización con Playwright, CI y monitorización." property="og:description"/>
 <meta content="article" property="og:type"/>
 <meta content="es_ES" property="og:locale"/>
-<meta content="#FFFEF5" name="theme-color"/>
+<meta content="#FFFEF5" media="(prefers-color-scheme: light)" name="theme-color"/>
+<meta content="#0E1220" media="(prefers-color-scheme: dark)" name="theme-color"/>
 <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
-<link crossorigin="" href="https://api.fontshare.com" rel="preconnect"/>
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&amp;display=swap" rel="stylesheet"/>
-<link href="styles.css" rel="stylesheet"/>
+<link href="base.css" rel="stylesheet"/>
+<link href="caso.css" rel="stylesheet"/>
+<script src="theme.js"></script>
 </head>
 <body class="case" id="inicio">
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="top-bar">
-<div class="top">
-<a class="me" href="index.html">
-<span aria-hidden="true" class="avatar"><img alt="" height="40" onerror="this.remove()" src="foto.jpg" width="40"/><span class="initials">BM</span></span>
-<span class="me-name shown">Basilio Montes</span>
-</a>
-<a class="btn" href="index.html#proyectos">Volver a los retos</a>
+<header>
+<div class="wrap">
+<a class="me" href="index.html"><span aria-hidden="true" class="av">BM<img alt="" onerror="this.remove()" src="foto.jpg"/></span><span>Basilio Montes</span></a>
+<nav aria-label="Secciones" id="site-nav"><ul><li><a href="index.html#experiencia">Experiencia</a></li><li><a href="index.html#retos">Retos</a></li><li><a href="resultados.html">Resultados</a></li><li><a href="index.html#aptitudes">Aptitudes</a></li><li><a href="index.html#contacto">Contacto</a></li></ul></nav>
+<div class="tools">
+<button aria-label="Cambiar tema" class="pill" id="theme" type="button">◐</button>
+<button aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menú" class="pill menu-btn" id="menu" type="button"><span aria-hidden="true">☰</span></button>
+</div>
 </div>
 </header>
 <main id="contenido">
 <section aria-labelledby="titulo">
 <div class="section-head">
-<p class="role">Proyecto del Dojo Agentic Quality Engineer, UPEX Galaxy</p>
+<p class="kicker mono">Proyecto del Dojo Agentic Quality Engineer, UPEX Galaxy</p>
 <h1 id="titulo">Menú semanal seguro para alérgicos</h1>
 <p>Pruebas de caja negra sobre Fresco, mi planificador de menús semanales: el menú debe excluir los alérgenos declarados y respetar la dieta.</p>
 </div>
 <ul class="actions">
-<li><a class="btn btn-primary" href="https://github.com/BasiMontes/fresco-qa" rel="noopener" target="_blank">Ver el repositorio</a></li>
-<li><a class="btn" href="https://basimontes.github.io/fresco-qa/" rel="noopener" target="_blank">Ver los resultados</a></li>
-<li><a class="btn" href="https://github.com/BasiMontes/fresco-qa/actions/workflows/tests.yml" rel="noopener" target="_blank">Ver la pipeline</a></li>
+<li><a class="btn" href="https://github.com/BasiMontes/fresco-qa" rel="noopener" target="_blank">Ver el repositorio</a></li>
+<li><a class="btn ghost" href="https://basimontes.github.io/fresco-qa/" rel="noopener" target="_blank">Ver los resultados</a></li>
+<li><a class="btn ghost" href="https://github.com/BasiMontes/fresco-qa/actions/workflows/tests.yml" rel="noopener" target="_blank">Ver la pipeline</a></li>
 </ul>
 </section>
 

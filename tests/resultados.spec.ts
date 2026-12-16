@@ -95,7 +95,31 @@ test.describe('desde el portfolio', () => {
   });
 });
 
-test('sin violaciones de accesibilidad detectables por axe', async ({ page }) => {
-  const results = await new AxeBuilder({ page }).analyze();
-  expect(results.violations).toEqual([]);
+for (const tema of ['light', 'dark']) {
+  test(`sin violaciones de accesibilidad detectables por axe en tema ${tema}`, async ({ page }) => {
+    // Sin transiciones: si no, axe mide el color a mitad del cambio de tema.
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, tema);
+    // Dos fotogramas: el cambio de color tiene que estar pintado antes de medirlo.
+    await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+  });
+}
+
+test('la cabecera marca la página actual', async ({ page }) => {
+  await expect(page.locator('#site-nav a[aria-current="page"]')).toHaveText('Resultados');
+});
+
+test('en móvil, el menú de la cabecera se abre y se cierra', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'el menú desplegable solo existe en móvil');
+  const button = page.locator('#menu');
+  await expect(page.locator('#site-nav')).toBeHidden();
+  await button.click();
+  await expect(button).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('#site-nav')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(button).toHaveAttribute('aria-expanded', 'false');
 });

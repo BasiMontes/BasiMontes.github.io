@@ -12,6 +12,7 @@
 <meta name="theme-color" content="#FFFEF5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1220" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") === "dark" ? "dark" : "light"; } catch (e) {}</script>
 <style>
 :root {
   --paper: #FFFEF5; --card: #FFFFFF; --ink: #1B2233; --ink-soft: #4A5266;
@@ -920,7 +921,7 @@ $("#nav").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(
 document.addEventListener("click", (e) => { if (hdr.classList.contains("open") && !hdr.contains(e.target)) setMenu(false); });
 addEventListener("keydown", (e) => { if (e.key === "Escape" && hdr.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
 matchMedia("(min-width: 861px)").addEventListener("change", (m) => { if (m.matches) setMenu(false); });
-$("#theme").onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark"; };
+$("#theme").onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark"; try { localStorage.setItem("theme", d.dataset.theme); } catch (e) {} };
 $("#replay").onclick = runSuite;
 $("#rescan").onclick = huntScan;
 if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";

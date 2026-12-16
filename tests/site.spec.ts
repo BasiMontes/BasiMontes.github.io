@@ -244,10 +244,41 @@ test.describe('página del proyecto del Dojo', () => {
     expect(overflow, 'la página es más ancha que la pantalla').toBeLessThanOrEqual(0);
   });
 
-  test('pasa la revisión de accesibilidad WCAG 2.1 AA', async ({ page }) => {
-    const results = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-      .analyze();
-    expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+  for (const tema of ['light', 'dark']) {
+    test(`pasa la revisión de accesibilidad WCAG 2.2 AA en tema ${tema}`, async ({ page }) => {
+      // Sin transiciones: si no, axe mide el color a mitad del cambio de tema.
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.evaluate((t) => { document.documentElement.dataset.theme = t; }, tema);
+      // Dos fotogramas: el cambio de color tiene que estar pintado antes de medirlo.
+      await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+    });
+  }
+
+  // Si la portada cambia el id de una sección, los enlaces de la cabecera de las demás páginas se romperían sin avisar.
+  test('los enlaces de la cabecera a la portada apuntan a secciones que existen', async ({ page }) => {
+    const hrefs = await page.locator('#site-nav a[href^="index.html#"]').evaluateAll((links) =>
+      links.map((a) => a.getAttribute('href')!),
+    );
+    expect(hrefs.length).toBeGreaterThan(0);
+    await page.goto('/');
+    for (const href of hrefs) {
+      await expect(page.locator(href.replace('index.html', '')), `no existe el destino de ${href}`).toHaveCount(1);
+    }
   });
+});
+
+test('el tema elegido en la portada se mantiene en las demás páginas', async ({ page }) => {
+  await page.locator('#theme').click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  for (const url of ['/fresco-qa.html', '/resultados.html']) {
+    await page.goto(url);
+    await expect(page.locator('html'), `${url} no respeta el tema oscuro`).toHaveAttribute('data-theme', 'dark');
+  }
+  await page.locator('#theme').click();
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
