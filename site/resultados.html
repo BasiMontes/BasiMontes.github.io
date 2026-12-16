@@ -3,47 +3,37 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Resultados con procedencia | Basilio Montes</title>
-<meta content="Evidencia publicada de los proyectos Agentic QA System y AI Testing &amp; Evaluation: ejecuciones reales, diagnóstico de fallos, métricas y gate de regresión." name="description"/>
+<title data-en="Results with provenance | Basilio Montes">Resultados con procedencia | Basilio Montes</title>
+<meta content="Evidencia publicada de los proyectos Agentic QA System y AI Testing &amp; Evaluation: ejecuciones reales, diagnóstico de fallos, métricas y gate de regresión." data-en-content="Published evidence from the Agentic QA System and AI Testing &amp; Evaluation projects: real runs, failure diagnosis, metrics and a regression gate." name="description"/>
 <meta content="Resultados con procedencia | Basilio Montes" property="og:title"/>
 <meta content="Dos proyectos, una disciplina: cada cifra se puede rastrear hasta su artefacto." property="og:description"/>
 <meta content="website" property="og:type"/>
 <meta content="es_ES" property="og:locale"/>
-<meta content="#FFFEF5" name="theme-color"/>
+<meta content="#FFFEF5" media="(prefers-color-scheme: light)" name="theme-color"/>
+<meta content="#0E1220" media="(prefers-color-scheme: dark)" name="theme-color"/>
 <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
-<link crossorigin="" href="https://api.fontshare.com" rel="preconnect"/>
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&amp;display=swap" rel="stylesheet"/>
-<link href="styles.css" rel="stylesheet"/>
+<link href="base.css" rel="stylesheet"/>
 <link href="resultados.css" rel="stylesheet"/>
+<script src="theme.js"></script>
 </head>
 <body id="inicio">
-<a class="skip" href="#contenido">Saltar al contenido</a>
-<svg aria-hidden="true" height="0" style="position:absolute" width="0">
-<symbol id="i-in" viewbox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.93 1.3-1.93 2.64V21h-4z" fill="currentColor"></path></symbol>
-</svg>
-<header class="top-bar">
-<div class="top">
-<a class="me" href="index.html">
-<span aria-hidden="true" class="avatar"><img alt="" height="40" onerror="this.remove()" src="foto.jpg" width="40"/><span class="initials">BM</span></span>
-<span class="me-name shown">Basilio Montes</span>
-</a>
-<button aria-controls="menu" aria-expanded="false" class="menu-btn" type="button">Menú</button>
-<nav aria-label="Secciones" id="menu">
-<ul>
-<li><a href="index.html#experiencia">Experiencia</a></li>
-<li><a href="index.html#proyectos">Retos</a></li>
-<li><a aria-current="page" href="resultados.html">Resultados</a></li>
-<li><a href="index.html#contacto">Contacto</a></li>
-</ul>
-</nav>
-<a class="btn header-li" href="https://www.linkedin.com/in/basilio-montes-castano/" rel="noopener" target="_blank"><svg aria-hidden="true" class="ico"><use href="#i-in"></use></svg>LinkedIn</a>
+<a class="skip" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
+<header>
+<div class="wrap">
+<a class="me" href="index.html"><span aria-hidden="true" class="av">BM<img alt="" onerror="this.remove()" src="foto.jpg"/></span><span>Basilio Montes</span></a>
+<nav aria-label="Secciones" data-en-aria="Sections" id="site-nav"><ul><li><a href="index.html#experiencia" data-en="Experience">Experiencia</a></li><li><a href="index.html#formacion" data-en="Education">Formación</a></li><li><a href="index.html#retos" data-en="Challenges">Retos</a></li><li><a aria-current="page" href="resultados.html" data-en="Results">Resultados</a></li><li><a href="index.html#aptitudes" data-en="Skills">Aptitudes</a></li><li><a href="index.html#contacto" data-en="Contact">Contacto</a></li></ul></nav>
+<div class="tools">
+<button aria-label="ES · EN: cambiar idioma / switch language" class="pill" id="lang" type="button">ES · EN</button>
+<button aria-label="Cambiar tema" class="pill" id="theme" type="button">◐</button>
+<button aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menú" class="pill menu-btn" id="menu" type="button"><span aria-hidden="true">☰</span></button>
+</div>
 </div>
 </header>
 <main id="contenido">
 <section aria-labelledby="titulo" class="res-hero">
-<p class="role">Proyectos B + C · Evidencia publicada</p>
-<h1 id="titulo">Resultados con procedencia</h1>
-<p class="lede">Dos proyectos, una disciplina: cada cifra de esta página sale de un artefacto publicado en un repositorio. El proyecto B recorre de requisito a spec ejecutable; el proyecto C mide respuestas y decide si una diferencia es real o ruido. El puente entre ambos existe en código, pero todavía no hay una puntuación cruzada publicada.</p>
+<p class="kicker mono" data-en="Projects B + C · Published evidence">Proyectos B + C · Evidencia publicada</p>
+<h1 id="titulo" data-en="Results with provenance">Resultados con procedencia</h1>
+<p class="lede" data-en="Two projects, one discipline: every figure on this page comes from an artifact published in a repository. Project B goes from requirement to executable spec; project C measures responses and decides whether a difference is real or noise. The bridge between them exists in code, but there is no published cross-project score yet.">Dos proyectos, una disciplina: cada cifra de esta página sale de un artefacto publicado en un repositorio. El proyecto B recorre de requisito a spec ejecutable; el proyecto C mide respuestas y decide si una diferencia es real o ruido. El puente entre ambos existe en código, pero todavía no hay una puntuación cruzada publicada.</p>
 <dl class="snapshot card" hidden id="snapshot"></dl>
 <div class="error card" hidden id="data-error" role="alert"></div>
 <noscript>
@@ -53,8 +43,8 @@
 
 <section aria-labelledby="b-title" data-requires-data hidden>
 <div class="section-head">
-<h2 id="b-title">Proyecto B — el recorrido de un requisito</h2>
-<p>Del requisito a un spec ejecutable, con dos ejecuciones reales del mismo caso: una que falló por un defecto del test y otra que pasó tras corregirlo.</p>
+<h2 id="b-title" data-en="Project B — the journey of a requirement">Proyecto B — el recorrido de un requisito</h2>
+<p data-en="From requirement to an executable spec, with two real runs of the same case: one that failed because of a test defect and one that passed after fixing it.">Del requisito a un spec ejecutable, con dos ejecuciones reales del mismo caso: una que falló por un defecto del test y otra que pasó tras corregirlo.</p>
 </div>
 <ol class="pipeline" id="b-pipeline"></ol>
 <div class="run-grid" id="b-runs"></div>
@@ -63,24 +53,24 @@
 
 <section aria-labelledby="c-title" data-requires-data hidden>
 <div class="section-head">
-<h2 id="c-title">Proyecto C — métricas con incertidumbre</h2>
-<p>Casos con checks deterministas y un adaptador simulado para enseñar cómo se ve un fallo. El aviso de simulación no es decorativo: cambia lo que puedes concluir.</p>
+<h2 id="c-title" data-en="Project C — metrics with uncertainty">Proyecto C — métricas con incertidumbre</h2>
+<p data-en="Cases with deterministic checks and a simulated adapter to show what a failure looks like. The simulation notice is not decorative: it changes what you can conclude.">Casos con checks deterministas y un adaptador simulado para enseñar cómo se ve un fallo. El aviso de simulación no es decorativo: cambia lo que puedes concluir.</p>
 </div>
 <div class="metric-grid" id="c-summary"></div>
-<h3 class="subhead">Por dimensión</h3>
+<h3 class="subhead" data-en="By dimension">Por dimensión</h3>
 <div class="dimensions" id="c-dimensions"></div>
-<h3 class="subhead">Todos los casos</h3>
+<h3 class="subhead" data-en="All cases">Todos los casos</h3>
 <div class="filters" id="c-filters"></div>
 <p class="count" id="c-count" role="status"></p>
 <div class="table-wrap">
 <table class="data-table" id="c-cases">
-<caption>Resultados por caso de la evaluación simulada. Los filtros no alteran el total.</caption>
+<caption data-en="Per-case results of the simulated evaluation. Filters do not change the total.">Resultados por caso de la evaluación simulada. Los filtros no alteran el total.</caption>
 <thead>
 <tr>
-<th scope="col">Caso</th>
-<th scope="col">Dimensión</th>
-<th scope="col">Estado</th>
-<th class="col-latency" scope="col">Latencia</th>
+<th scope="col" data-en="Case">Caso</th>
+<th scope="col" data-en="Dimension">Dimensión</th>
+<th scope="col" data-en="Status">Estado</th>
+<th class="col-latency" scope="col" data-en="Latency">Latencia</th>
 <th scope="col">Checks</th>
 </tr>
 </thead>
@@ -91,33 +81,33 @@
 
 <section aria-labelledby="gate-title" data-requires-data hidden>
 <div class="section-head">
-<h2 id="gate-title">El gate decide con estadística</h2>
-<p>Una caída de pass_rate solo bloquea el merge si es estadísticamente significativa. Las regresiones que no alcanzan significancia se quedan visibles como advertencia. La decisión se publica con su z, su p-valor y sus intervalos.</p>
+<h2 id="gate-title" data-en="The gate decides with statistics">El gate decide con estadística</h2>
+<p data-en="A pass_rate drop only blocks the merge if it is statistically significant. Regressions that do not reach significance stay visible as a warning. The decision is published with its z, its p-value and its intervals.">Una caída de pass_rate solo bloquea el merge si es estadísticamente significativa. Las regresiones que no alcanzan significancia se quedan visibles como advertencia. La decisión se publica con su z, su p-valor y sus intervalos.</p>
 </div>
 <article class="gate card" id="gate-panel"></article>
 </section>
 
 <section aria-labelledby="bridge-title" data-requires-data hidden>
 <div class="section-head">
-<h2 id="bridge-title">El puente B → C</h2>
-<p>El harness puede ejecutar una etapa de B como sistema bajo prueba. El adaptador existe en código; todavía no hay una puntuación cross-project publicada, y esta página no se la inventa.</p>
+<h2 id="bridge-title" data-en="The B → C bridge">El puente B → C</h2>
+<p data-en="The harness can run a stage of B as the system under test. The adapter exists in code; there is no published cross-project score yet, and this page does not invent one.">El harness puede ejecutar una etapa de B como sistema bajo prueba. El adaptador existe en código; todavía no hay una puntuación cross-project publicada, y esta página no se la inventa.</p>
 </div>
 <article class="bridge card" id="bridge-panel"></article>
 </section>
 
 <section aria-labelledby="limits-title" data-requires-data hidden>
 <div class="section-head">
-<h2 id="limits-title">Límites y procedencia</h2>
-<p>Lo que estos datos no permiten afirmar, y dónde está cada archivo para comprobarlo.</p>
+<h2 id="limits-title" data-en="Limits and provenance">Límites y procedencia</h2>
+<p data-en="What this data does not let you claim, and where each file is so you can check it.">Lo que estos datos no permiten afirmar, y dónde está cada archivo para comprobarlo.</p>
 </div>
-<h3 class="subhead">Límites</h3>
+<h3 class="subhead" data-en="Limits">Límites</h3>
 <ul class="limits" id="limits-list"></ul>
-<h3 class="subhead">Fuentes</h3>
+<h3 class="subhead" data-en="Sources">Fuentes</h3>
 <div class="table-wrap">
 <table class="data-table source-table">
-<caption>Repositorio, commit y ruta de cada bloque publicado.</caption>
+<caption data-en="Repository, commit and path of each published block.">Repositorio, commit y ruta de cada bloque publicado.</caption>
 <thead>
-<tr><th scope="col">Repositorio</th><th scope="col">Commit</th><th scope="col">Ruta</th><th scope="col">Enlace</th></tr>
+<tr><th scope="col" data-en="Repository">Repositorio</th><th scope="col">Commit</th><th scope="col" data-en="Path">Ruta</th><th scope="col" data-en="Link">Enlace</th></tr>
 </thead>
 <tbody id="sources-body"></tbody>
 </table>
@@ -125,29 +115,16 @@
 </section>
 </main>
 <footer class="foot">
-<p class="foot-copy">© 2026 Basilio Montes Castaño. Sevilla.</p>
+<p class="foot-copy" data-en="© 2026 Basilio Montes Castaño. Seville.">© 2026 Basilio Montes Castaño. Sevilla.</p>
 <ul class="foot-links">
 <li><a href="https://www.linkedin.com/in/basilio-montes-castano/" rel="noopener" target="_blank">LinkedIn</a></li>
 <li><a href="https://github.com/BasiMontes/Agentic-QA-System" rel="noopener" target="_blank">Agentic QA</a></li>
 <li><a href="https://github.com/BasiMontes/AI-Testing-Evaluation" rel="noopener" target="_blank">AI Testing</a></li>
 <li><a href="https://github.com/BasiMontes" rel="noopener" target="_blank">GitHub</a></li>
 <li><a href="index.html">Portfolio</a></li>
-<li><a href="#inicio">Volver arriba</a></li>
+<li><a href="#inicio" data-en="Back to top">Volver arriba</a></li>
 </ul>
 </footer>
-<script>
-    const menuBtn = document.querySelector('.menu-btn');
-    const menu = document.getElementById('menu');
-    menuBtn.addEventListener('click', () => {
-      const open = menuBtn.getAttribute('aria-expanded') === 'true';
-      menuBtn.setAttribute('aria-expanded', String(!open));
-      menu.classList.toggle('open', !open);
-    });
-    menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
-      menuBtn.setAttribute('aria-expanded', 'false');
-      menu.classList.remove('open');
-    }));
-</script>
 <script src="resultados.js"></script>
 </body>
 </html>

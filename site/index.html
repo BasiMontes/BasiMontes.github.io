@@ -12,6 +12,7 @@
 <meta name="theme-color" content="#FFFEF5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1220" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>try { document.documentElement.dataset.theme = localStorage.getItem("theme") === "dark" ? "dark" : "light"; } catch (e) {}</script>
 <style>
 :root {
   --paper: #FFFEF5; --card: #FFFFFF; --ink: #1B2233; --ink-soft: #4A5266;
@@ -346,7 +347,7 @@ body.picking, body.picking * { cursor: crosshair !important; }
 @media (max-width: 860px) {
   .tools { margin-left: auto; }
   .tools .pill.menu-btn { display: inline-flex; }
-  nav { display: none; position: absolute; top: 100%; left: 0; right: 0; margin: 0; background: color-mix(in srgb, var(--paper) 96%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); padding: .4rem clamp(16px, 4vw, 40px) 1rem; box-shadow: 0 18px 30px -22px rgba(8,11,22,.35); }
+  nav { display: none; position: absolute; top: 100%; left: 0; right: 0; margin: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: .4rem clamp(16px, 4vw, 40px) 1rem; box-shadow: 0 18px 30px -22px rgba(8,11,22,.35); }
   header.open nav { display: block; animation: menuIn .22s ease-out; }
   nav ul { flex-direction: column; gap: 0; }
   nav li a { display: block; padding: .8rem .2rem; font-size: 1.05rem; border-bottom: 1px solid var(--line); }
@@ -741,7 +742,7 @@ const $ = (s) => document.querySelector(s);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-let lang = (navigator.language || "es").startsWith("en") ? "en" : "es";
+let lang = (() => { try { const v = localStorage.getItem("lang"); if (v === "en" || v === "es") return v; } catch (e) {} return (navigator.language || "es").startsWith("en") ? "en" : "es"; })();
 const tx = (o) => o[lang];
 const TAG_ES = { "Applied AI": "IA aplicada", "Data integration": "Integración de datos", "Spatial databases": "Bases de datos espaciales", "Spatial analysis": "Análisis espacial", "Functional testing": "Pruebas funcionales", "Data quality": "Calidad de datos", "Accessibility": "Accesibilidad", "Performance": "Rendimiento", "Diagnosis": "Diagnóstico" };
 const tagList = (a) => a.length ? `<ul class="tags">${a.map((t) => `<li>${esc(lang === "es" && TAG_ES[t] ? TAG_ES[t] : t)}</li>`).join("")}</ul>` : "";
@@ -908,7 +909,7 @@ const navIO = new IntersectionObserver((es) => es.forEach((e) => {
 document.querySelectorAll("main section[id]").forEach((s) => navIO.observe(s));
 
 /* ---------- Wiring ---------- */
-$("#lang").onclick = () => { lang = lang === "es" ? "en" : "es"; applyLang(); runSuite(); setMenu(hdr.classList.contains("open")); };
+$("#lang").onclick = () => { lang = lang === "es" ? "en" : "es"; try { localStorage.setItem("lang", lang); } catch (e) {} applyLang(); runSuite(); setMenu(hdr.classList.contains("open")); };
 const hdr = document.querySelector("header"), menuBtn = $("#menu");
 function setMenu(open) {
   hdr.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open);
@@ -920,7 +921,7 @@ $("#nav").addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(
 document.addEventListener("click", (e) => { if (hdr.classList.contains("open") && !hdr.contains(e.target)) setMenu(false); });
 addEventListener("keydown", (e) => { if (e.key === "Escape" && hdr.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
 matchMedia("(min-width: 861px)").addEventListener("change", (m) => { if (m.matches) setMenu(false); });
-$("#theme").onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark"; };
+$("#theme").onclick = () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === "dark" ? "light" : "dark"; try { localStorage.setItem("theme", d.dataset.theme); } catch (e) {} };
 $("#replay").onclick = runSuite;
 $("#rescan").onclick = huntScan;
 if (matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";

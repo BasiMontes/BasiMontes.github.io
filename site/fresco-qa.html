@@ -4,151 +4,154 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Menú seguro para alérgicos: pruebas de caja negra | Basilio Montes</title>
-<meta content="Proyecto de QA sobre Fresco: análisis, pruebas exploratorias, automatización con Playwright, CI y monitorización." name="description"/>
+<title data-en="Allergy-safe menu: black-box testing | Basilio Montes">Menú seguro para alérgicos: pruebas de caja negra | Basilio Montes</title>
+<meta content="Proyecto de QA sobre Fresco: análisis, pruebas exploratorias, automatización con Playwright, CI y monitorización." data-en-content="QA project on Fresco: analysis, exploratory testing, Playwright automation, CI and monitoring." name="description"/>
 <meta content="Menú seguro para alérgicos: pruebas de caja negra" property="og:title"/>
 <meta content="Análisis, pruebas exploratorias, automatización con Playwright, CI y monitorización." property="og:description"/>
 <meta content="article" property="og:type"/>
 <meta content="es_ES" property="og:locale"/>
-<meta content="#FFFEF5" name="theme-color"/>
+<meta content="#FFFEF5" media="(prefers-color-scheme: light)" name="theme-color"/>
+<meta content="#0E1220" media="(prefers-color-scheme: dark)" name="theme-color"/>
 <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
-<link crossorigin="" href="https://api.fontshare.com" rel="preconnect"/>
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&amp;display=swap" rel="stylesheet"/>
-<link href="styles.css" rel="stylesheet"/>
+<link href="base.css" rel="stylesheet"/>
+<link href="caso.css" rel="stylesheet"/>
+<script src="theme.js"></script>
 </head>
 <body class="case" id="inicio">
-<a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="top-bar">
-<div class="top">
-<a class="me" href="index.html">
-<span aria-hidden="true" class="avatar"><img alt="" height="40" onerror="this.remove()" src="foto.jpg" width="40"/><span class="initials">BM</span></span>
-<span class="me-name shown">Basilio Montes</span>
-</a>
-<a class="btn" href="index.html#proyectos">Volver a los retos</a>
+<a class="skip" href="#contenido" data-en="Skip to content">Saltar al contenido</a>
+<header>
+<div class="wrap">
+<a class="me" href="index.html"><span aria-hidden="true" class="av">BM<img alt="" onerror="this.remove()" src="foto.jpg"/></span><span>Basilio Montes</span></a>
+<nav aria-label="Secciones" data-en-aria="Sections" id="site-nav"><ul><li><a href="index.html#experiencia" data-en="Experience">Experiencia</a></li><li><a href="index.html#formacion" data-en="Education">Formación</a></li><li><a href="index.html#retos" data-en="Challenges">Retos</a></li><li><a href="resultados.html" data-en="Results">Resultados</a></li><li><a href="index.html#aptitudes" data-en="Skills">Aptitudes</a></li><li><a href="index.html#contacto" data-en="Contact">Contacto</a></li></ul></nav>
+<div class="tools">
+<button aria-label="ES · EN: cambiar idioma / switch language" class="pill" id="lang" type="button">ES · EN</button>
+<button aria-label="Cambiar tema" class="pill" id="theme" type="button">◐</button>
+<button aria-controls="site-nav" aria-expanded="false" aria-label="Abrir menú" class="pill menu-btn" id="menu" type="button"><span aria-hidden="true">☰</span></button>
+</div>
 </div>
 </header>
 <main id="contenido">
 <section aria-labelledby="titulo">
 <div class="section-head">
-<p class="role">Proyecto del Dojo Agentic Quality Engineer, UPEX Galaxy</p>
-<h1 id="titulo">Menú semanal seguro para alérgicos</h1>
-<p>Pruebas de caja negra sobre Fresco, mi planificador de menús semanales: el menú debe excluir los alérgenos declarados y respetar la dieta.</p>
+<p class="kicker mono" data-en="Agentic Quality Engineer Dojo project, UPEX Galaxy">Proyecto del Dojo Agentic Quality Engineer, UPEX Galaxy</p>
+<h1 id="titulo" data-en="Allergy-safe weekly menu">Menú semanal seguro para alérgicos</h1>
+<p data-en="Black-box testing of Fresco, my weekly menu planner: the menu must exclude the declared allergens and respect the diet.">Pruebas de caja negra sobre Fresco, mi planificador de menús semanales: el menú debe excluir los alérgenos declarados y respetar la dieta.</p>
 </div>
 <ul class="actions">
-<li><a class="btn btn-primary" href="https://github.com/BasiMontes/fresco-qa" rel="noopener" target="_blank">Ver el repositorio</a></li>
-<li><a class="btn" href="https://basimontes.github.io/fresco-qa/" rel="noopener" target="_blank">Ver los resultados</a></li>
-<li><a class="btn" href="https://github.com/BasiMontes/fresco-qa/actions/workflows/tests.yml" rel="noopener" target="_blank">Ver la pipeline</a></li>
+<li><a class="btn" href="https://github.com/BasiMontes/fresco-qa" rel="noopener" target="_blank" data-en="View the repository">Ver el repositorio</a></li>
+<li><a class="btn ghost" href="https://basimontes.github.io/fresco-qa/" rel="noopener" target="_blank" data-en="View the results">Ver los resultados</a></li>
+<li><a class="btn ghost" href="https://github.com/BasiMontes/fresco-qa/actions/workflows/tests.yml" rel="noopener" target="_blank" data-en="View the pipeline">Ver la pipeline</a></li>
 </ul>
 </section>
 
 <section aria-labelledby="contexto">
-<div class="section-head"><h2 id="contexto">Contexto</h2></div>
+<div class="section-head"><h2 id="contexto" data-en="Context">Contexto</h2></div>
 <div class="summary card">
 <dl>
-<div><dt>Aplicación</dt><dd>Fresco, un planificador de menús semanales para familias, probado como caja negra</dd></div>
-<div><dt>Funcionalidad</dt><dd>Menú semanal que excluye los alérgenos declarados y respeta la dieta</dd></div>
-<div><dt>Rol</dt><dd>QA: análisis, pruebas exploratorias, automatización, CI y monitorización</dd></div>
-<div><dt>Duración</dt><dd>Del 18 al 25 de noviembre de 2026, 8 días</dd></div>
-<div><dt>Tecnologías</dt><dd>Playwright, TypeScript, Bun, arquitectura KATA, zod, GitHub Actions y Supabase en local</dd></div>
+<div><dt data-en="Application">Aplicación</dt><dd data-en="Fresco, a weekly menu planner for families, tested as a black box">Fresco, un planificador de menús semanales para familias, probado como caja negra</dd></div>
+<div><dt data-en="Feature">Funcionalidad</dt><dd data-en="Weekly menu that excludes the declared allergens and respects the diet">Menú semanal que excluye los alérgenos declarados y respeta la dieta</dd></div>
+<div><dt data-en="Role">Rol</dt><dd data-en="QA: analysis, exploratory testing, automation, CI and monitoring">QA: análisis, pruebas exploratorias, automatización, CI y monitorización</dd></div>
+<div><dt data-en="Duration">Duración</dt><dd data-en="From 18 to 25 November 2026, 8 days">Del 18 al 25 de noviembre de 2026, 8 días</dd></div>
+<div><dt data-en="Technologies">Tecnologías</dt><dd data-en="Playwright, TypeScript, Bun, KATA architecture, zod, GitHub Actions and local Supabase">Playwright, TypeScript, Bun, arquitectura KATA, zod, GitHub Actions y Supabase en local</dd></div>
 </dl>
 </div>
-<p class="next">La funcionalidad no tenía historia ni especificación, así que derivé los criterios de aceptación del propio producto: 11 criterios más uno de seguridad.</p>
+<p class="next" data-en="The feature had no user story or specification, so I derived the acceptance criteria from the product itself: 11 criteria plus one security criterion.">La funcionalidad no tenía historia ni especificación, así que derivé los criterios de aceptación del propio producto: 11 criterios más uno de seguridad.</p>
 </section>
 
 <section aria-labelledby="personas">
 <div class="section-head">
-<h2 id="personas">Tres personas, tres riesgos</h2>
-<p>Cada perfil pone a prueba una parte distinta de la promesa del producto.</p>
+<h2 id="personas" data-en="Three personas, three risks">Tres personas, tres riesgos</h2>
+<p data-en="Each profile tests a different part of the product's promise.">Cada perfil pone a prueba una parte distinta de la promesa del producto.</p>
 </div>
 <ul class="persona-list">
 <li class="persona card">
-<h3>Familia de cuatro</h3>
-<p class="profile">2 adultos y 2 niños · sin alergias · quiere reducir desperdicio</p>
-<p class="pool"><strong>658</strong> de 658 recetas disponibles</p>
+<h3 data-en="Family of four">Familia de cuatro</h3>
+<p class="profile" data-en="2 adults and 2 children · no allergies · wants to reduce waste">2 adultos y 2 niños · sin alergias · quiere reducir desperdicio</p>
+<p class="pool" data-en="<strong>658</strong> of 658 recipes available"><strong>658</strong> de 658 recetas disponibles</p>
 <dl>
-<div><dt>Riesgo</dt><dd>Que la lista de la compra no escale a cuatro personas.</dd></div>
-<div><dt>Automatizado</dt><dd>En interfaz, como perfil sin restricciones: semana de 21 huecos sin repetir comida ni cena.</dd></div>
-<div><dt>Pendiente</dt><dd>El escalado de la lista todavía no está comprobado.</dd></div>
+<div><dt data-en="Risk">Riesgo</dt><dd data-en="The shopping list failing to scale to four people.">Que la lista de la compra no escale a cuatro personas.</dd></div>
+<div><dt data-en="Automated">Automatizado</dt><dd data-en="In the UI, as an unrestricted profile: a week of 21 slots with no repeated lunch or dinner.">En interfaz, como perfil sin restricciones: semana de 21 huecos sin repetir comida ni cena.</dd></div>
+<div><dt data-en="Pending">Pendiente</dt><dd data-en="List scaling is not verified yet.">El escalado de la lista todavía no está comprobado.</dd></div>
 </dl>
 </li>
 <li class="persona card">
-<h3>Pareja con alergia al huevo</h3>
-<p class="profile">2 adultos · alérgeno: huevo</p>
-<p class="pool"><strong>562</strong> de 658 recetas disponibles</p>
+<h3 data-en="Couple with an egg allergy">Pareja con alergia al huevo</h3>
+<p class="profile" data-en="2 adults · allergen: egg">2 adultos · alérgeno: huevo</p>
+<p class="pool" data-en="<strong>562</strong> of 658 recipes available"><strong>562</strong> de 658 recetas disponibles</p>
 <dl>
-<div><dt>Riesgo</dt><dd>Que el menú incluya una receta con huevo.</dd></div>
-<div><dt>Automatizado</dt><dd>En API e interfaz: el menú generado no contiene recetas etiquetadas con huevo.</dd></div>
-<div><dt>Hallazgo</dt><dd>Una receta sin huevo se muestra con una foto de huevos cocidos.</dd></div>
+<div><dt data-en="Risk">Riesgo</dt><dd data-en="The menu including a recipe with egg.">Que el menú incluya una receta con huevo.</dd></div>
+<div><dt data-en="Automated">Automatizado</dt><dd data-en="In the API and UI: the generated menu contains no recipes tagged with egg.">En API e interfaz: el menú generado no contiene recetas etiquetadas con huevo.</dd></div>
+<div><dt data-en="Finding">Hallazgo</dt><dd data-en="A recipe without egg is shown with a photo of boiled eggs.">Una receta sin huevo se muestra con una foto de huevos cocidos.</dd></div>
 </dl>
 </li>
 <li class="persona card">
-<h3>Joven vegano y sin lactosa</h3>
-<p class="profile">1 adulto · quiere ahorrar · presupuesto de 35&nbsp;€</p>
-<p class="pool"><strong>267</strong> de 658 recetas disponibles</p>
+<h3 data-en="Young vegan, lactose-free">Joven vegano y sin lactosa</h3>
+<p class="profile" data-en="1 adult · wants to save money · budget of €35">1 adulto · quiere ahorrar · presupuesto de 35&nbsp;€</p>
+<p class="pool" data-en="<strong>267</strong> of 658 recipes available"><strong>267</strong> de 658 recetas disponibles</p>
 <dl>
-<div><dt>Riesgo</dt><dd>Que dos dietas combinadas dejen pasar una receta que no cumple.</dd></div>
-<div><dt>Automatizado</dt><dd>En API e interfaz: las recetas del menú cumplen las dos dietas.</dd></div>
-<div><dt>Hallazgos</dt><dd>Se guarda el alérgeno sulfitos sin elegirlo. El menú se estima en 94,95&nbsp;€ y no avisa de que supera el presupuesto.</dd></div>
+<div><dt data-en="Risk">Riesgo</dt><dd data-en="Two combined diets letting through a recipe that does not comply.">Que dos dietas combinadas dejen pasar una receta que no cumple.</dd></div>
+<div><dt data-en="Automated">Automatizado</dt><dd data-en="In the API and UI: the menu's recipes comply with both diets.">En API e interfaz: las recetas del menú cumplen las dos dietas.</dd></div>
+<div><dt data-en="Findings">Hallazgos</dt><dd data-en="The sulfites allergen is saved without being selected. The menu is estimated at €94.95 and does not warn that it exceeds the budget.">Se guarda el alérgeno sulfitos sin elegirlo. El menú se estima en 94,95&nbsp;€ y no avisa de que supera el presupuesto.</dd></div>
 </dl>
 </li>
 </ul>
-<p class="next">Las recetas disponibles son las de una sola ejecución en una copia local del producto.</p>
+<p class="next" data-en="The available recipes come from a single run on a local copy of the product.">Las recetas disponibles son las de una sola ejecución en una copia local del producto.</p>
 </section>
 
 <section aria-labelledby="analisis">
-<div class="section-head"><h2 id="analisis">Fase 1: análisis</h2></div>
+<div class="section-head"><h2 id="analisis" data-en="Phase 1: analysis">Fase 1: análisis</h2></div>
 <ul class="points">
-<li>Un plan de pruebas con alcance, riesgos, personas y técnicas de diseño: particiones de equivalencia, valores límite, tablas de decisión y transición de estados.</li>
-<li>18 casos de prueba, cada uno atado a un criterio y a una prioridad.</li>
-<li>Una matriz de trazabilidad que relaciona cada criterio con sus casos, sus comprobaciones automatizadas y los defectos encontrados, y muestra los huecos.</li>
+<li data-en="A test plan with scope, risks, personas and design techniques: equivalence partitioning, boundary values, decision tables and state transition.">Un plan de pruebas con alcance, riesgos, personas y técnicas de diseño: particiones de equivalencia, valores límite, tablas de decisión y transición de estados.</li>
+<li data-en="18 test cases, each tied to a criterion and a priority.">18 casos de prueba, cada uno atado a un criterio y a una prioridad.</li>
+<li data-en="A traceability matrix linking each criterion to its cases, its automated checks and the defects found, and showing the gaps.">Una matriz de trazabilidad que relaciona cada criterio con sus casos, sus comprobaciones automatizadas y los defectos encontrados, y muestra los huecos.</li>
 </ul>
 </section>
 
 <section aria-labelledby="exploratorias">
-<div class="section-head"><h2 id="exploratorias">Fase 2: pruebas exploratorias</h2></div>
+<div class="section-head"><h2 id="exploratorias" data-en="Phase 2: exploratory testing">Fase 2: pruebas exploratorias</h2></div>
 <ul class="points">
-<li>Tres informes de sesión: base de datos, interfaz y API.</li>
-<li>11 defectos registrados en Jira con su gravedad y su nivel de evidencia, algunos todavía sin confirmar con el product owner, más un hallazgo descartado por ser comportamiento previsto.</li>
+<li data-en="Three session reports: database, UI and API.">Tres informes de sesión: base de datos, interfaz y API.</li>
+<li data-en="11 defects logged in Jira with their severity and evidence level, some still unconfirmed with the product owner, plus one finding discarded as expected behavior.">11 defectos registrados en Jira con su gravedad y su nivel de evidencia, algunos todavía sin confirmar con el product owner, más un hallazgo descartado por ser comportamiento previsto.</li>
 </ul>
 </section>
 
 <section aria-labelledby="automatizacion">
-<div class="section-head"><h2 id="automatizacion">Fase 3: automatización, CI/CD y monitorización</h2></div>
+<div class="section-head"><h2 id="automatizacion" data-en="Phase 3: automation, CI/CD and monitoring">Fase 3: automatización, CI/CD y monitorización</h2></div>
 <div class="summary card">
 <dl>
-<div><dt>UI</dt><dd>6 pruebas</dd></div>
-<div><dt>API</dt><dd>33 casos automatizados en 12 ficheros, con el esquema de las respuestas validado</dd></div>
-<div><dt>Cobertura</dt><dd>11 de los 18 casos de prueba tienen automatización</dd></div>
-<div><dt>CI</dt><dd>64 de 64 pasan sobre una base de datos limpia, sin ninguno saltado (incluye 3 pasos de preparación y limpieza)</dd></div>
-<div><dt>Cada noche</dt><dd>Los tests también corren de forma programada a las 03:00 UTC</dd></div>
-<div><dt>Monitor</dt><dd>4 comprobaciones sobre staging, programadas cada 30 minutos</dd></div>
+<div><dt>UI</dt><dd data-en="6 tests">6 pruebas</dd></div>
+<div><dt>API</dt><dd data-en="33 automated cases in 12 files, with response schemas validated">33 casos automatizados en 12 ficheros, con el esquema de las respuestas validado</dd></div>
+<div><dt data-en="Coverage">Cobertura</dt><dd data-en="11 of the 18 test cases are automated">11 de los 18 casos de prueba tienen automatización</dd></div>
+<div><dt>CI</dt><dd data-en="64 of 64 pass on a clean database, none skipped (including 3 setup and cleanup steps)">64 de 64 pasan sobre una base de datos limpia, sin ninguno saltado (incluye 3 pasos de preparación y limpieza)</dd></div>
+<div><dt data-en="Nightly">Cada noche</dt><dd data-en="The tests also run on a schedule at 03:00 UTC">Los tests también corren de forma programada a las 03:00 UTC</dd></div>
+<div><dt>Monitor</dt><dd data-en="4 checks against staging, scheduled every 30 minutes">4 comprobaciones sobre staging, programadas cada 30 minutos</dd></div>
 </dl>
 </div>
-<p class="next">Los tests no comparten estado: cada uno crea y borra su propio menú, restaura el perfil que modificó y respeta el límite del producto de cinco generaciones de menú por usuario y hora.</p>
+<p class="next" data-en="The tests share no state: each one creates and deletes its own menu, restores the profile it modified and respects the product's limit of five menu generations per user per hour.">Los tests no comparten estado: cada uno crea y borra su propio menú, restaura el perfil que modificó y respeta el límite del producto de cinco generaciones de menú por usuario y hora.</p>
 </section>
 
 <section aria-labelledby="aprendizajes">
-<div class="section-head"><h2 id="aprendizajes">Aprendizajes</h2></div>
+<div class="section-head"><h2 id="aprendizajes" data-en="Lessons learned">Aprendizajes</h2></div>
 <ul class="points">
-<li>La primera ejecución de CI sobre una base de datos vacía falló 2 de 43 tests. Una comprobación de aislamiento pasaba en local solo porque sesiones manuales anteriores habían dejado datos.</li>
-<li>Un <code>testIgnore</code> de Playwright definido en un proyecto reemplaza al global en lugar de sumarse, y dejó algunos ficheros sin ejecutarse en ningún proyecto.</li>
-<li>Una revisión encontró credenciales escritas en los ficheros del informe. La corrección se comprobó con un inicio de sesión real y cero ficheros sensibles, y la página de resultados publicada es un resumen, no el informe completo.</li>
-<li>Añadir un test más que pide menús hizo fallar la CI con un 429 en otro test: el límite por usuario y hora es un recurso compartido que hay que presupuestar antes de escribir tests nuevos.</li>
-<li>Un test limitado por la cuota no debe dar «pasado»: en local se informa como «no ejecutado» y en CI como fallo.</li>
+<li data-en="The first CI run on an empty database failed 2 of 43 tests. An isolation check passed locally only because earlier manual sessions had left data behind.">La primera ejecución de CI sobre una base de datos vacía falló 2 de 43 tests. Una comprobación de aislamiento pasaba en local solo porque sesiones manuales anteriores habían dejado datos.</li>
+<li data-en="A Playwright <code>testIgnore</code> defined in a project replaces the global one instead of adding to it, and left some files unrun in every project.">Un <code>testIgnore</code> de Playwright definido en un proyecto reemplaza al global en lugar de sumarse, y dejó algunos ficheros sin ejecutarse en ningún proyecto.</li>
+<li data-en="A review found credentials written into the report files. The fix was verified with a real login and zero sensitive files, and the published results page is a summary, not the full report.">Una revisión encontró credenciales escritas en los ficheros del informe. La corrección se comprobó con un inicio de sesión real y cero ficheros sensibles, y la página de resultados publicada es un resumen, no el informe completo.</li>
+<li data-en="Adding one more test that requests menus made CI fail with a 429 in another test: the per-user hourly limit is a shared resource that has to be budgeted before writing new tests.">Añadir un test más que pide menús hizo fallar la CI con un 429 en otro test: el límite por usuario y hora es un recurso compartido que hay que presupuestar antes de escribir tests nuevos.</li>
+<li data-en="A test limited by the quota must not report “passed”: locally it is reported as “not run” and in CI as a failure.">Un test limitado por la cuota no debe dar «pasado»: en local se informa como «no ejecutado» y en CI como fallo.</li>
 </ul>
 </section>
 
 <section aria-labelledby="reflexion">
-<div class="section-head"><h2 id="reflexion">Reflexión personal</h2></div>
-<p class="prose">Probar mi propio producto como caja negra, solo por su interfaz y su API, me enseñó que un test es tan bueno como el estado en el que corre: la primera ejecución de CI sobre una base limpia falló porque un test había pasado en local gracias a datos de sesiones manuales anteriores. Lo más valioso no fueron los 12 hallazgos registrados, sino decidir cuáles eran de verdad defectos: separar lo que hace el producto de lo que dice el requisito (BUG-01, BUG-04) me obligó a dejar por escrito los criterios de aceptación. AC-4, AC-6 y AC-7 se cerraron tarde y cada uno acabó en un test nuevo o en un defecto nuevo, así que la próxima vez haría esas preguntas antes de automatizar. Cuando el inicio de sesión de staging quedó bloqueado por un captcha, montar una pila local mantuvo los tests honestos y repetibles, en lugar de saltarme la protección.</p>
+<div class="section-head"><h2 id="reflexion" data-en="Personal reflection">Reflexión personal</h2></div>
+<p class="prose" data-en="Testing my own product as a black box, only through its UI and its API, taught me that a test is only as good as the state it runs in: the first CI run on a clean database failed because a test had passed locally thanks to data left by earlier manual sessions. The most valuable part was not the 12 logged findings but deciding which ones were really defects: separating what the product does from what the requirement says (BUG-01, BUG-04) forced me to write the acceptance criteria down. AC-4, AC-6 and AC-7 were closed late and each ended up as a new test or a new defect, so next time I would ask those questions before automating. When the staging login was blocked by a captcha, building a local stack kept the tests honest and repeatable, instead of bypassing the protection.">Probar mi propio producto como caja negra, solo por su interfaz y su API, me enseñó que un test es tan bueno como el estado en el que corre: la primera ejecución de CI sobre una base limpia falló porque un test había pasado en local gracias a datos de sesiones manuales anteriores. Lo más valioso no fueron los 12 hallazgos registrados, sino decidir cuáles eran de verdad defectos: separar lo que hace el producto de lo que dice el requisito (BUG-01, BUG-04) me obligó a dejar por escrito los criterios de aceptación. AC-4, AC-6 y AC-7 se cerraron tarde y cada uno acabó en un test nuevo o en un defecto nuevo, así que la próxima vez haría esas preguntas antes de automatizar. Cuando el inicio de sesión de staging quedó bloqueado por un captcha, montar una pila local mantuvo los tests honestos y repetibles, en lugar de saltarme la protección.</p>
 </section>
 </main>
 <footer class="foot">
-<p class="foot-copy">© 2026 Basilio Montes Castaño. Sevilla.</p>
+<p class="foot-copy" data-en="© 2026 Basilio Montes Castaño. Seville.">© 2026 Basilio Montes Castaño. Sevilla.</p>
 <ul class="foot-links">
 <li><a href="https://www.linkedin.com/in/basilio-montes-castano/" rel="noopener" target="_blank">LinkedIn</a></li>
 <li><a href="https://github.com/BasiMontes" rel="noopener" target="_blank">GitHub</a></li>
-<li><a href="#inicio">Volver arriba</a></li>
+<li><a href="#inicio" data-en="Back to top">Volver arriba</a></li>
 </ul>
 </footer>
 </body>
