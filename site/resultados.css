@@ -49,6 +49,7 @@
 .case-study { margin-top: 1rem; padding: 1.25rem 1.4rem; }
 .case-study h3 { font-size: 1.35rem; font-weight: 900; }
 .case-study > p { margin-top: 0.5rem; max-width: var(--measure); }
+.case-study .links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; font-weight: 700; }
 .finding { margin-top: 1rem; padding: 0.9rem 1rem; border-left: 4px solid var(--fail); background: var(--fail-bg); border-radius: 0 10px 10px 0; }
 .finding blockquote { margin: 0.35rem 0 0; font-size: 1.02rem; }
 .finding .premise { margin-top: 0.6rem; font-size: 0.9rem; color: var(--fail); }

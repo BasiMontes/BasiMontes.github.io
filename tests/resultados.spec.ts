@@ -14,6 +14,9 @@ const sourceUrls = new Set([
   data.project_c.bridge.source.url,
 ]);
 
+// La página elige el idioma según el navegador; las pruebas de abajo comprueban el texto en español.
+test.use({ locale: 'es-ES' });
+
 test.beforeEach(async ({ page }) => {
   await page.goto('/resultados.html');
   await expect(page.locator('#b-runs .run-card')).toHaveCount(data.project_b.runs.length);
@@ -122,4 +125,59 @@ test('en móvil, el menú de la cabecera se abre y se cierra', async ({ page, is
   await expect(page.locator('#site-nav')).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(button).toHaveAttribute('aria-expanded', 'false');
+});
+
+test.describe('idioma', () => {
+  test('el botón ES · EN traduce la página y repinta los datos', async ({ page, isMobile }) => {
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    await expect(page.locator('#titulo')).toHaveText('Resultados con procedencia');
+    await page.locator('#lang').click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('#titulo')).toHaveText('Results with provenance');
+    await expect(page).toHaveTitle(/Results with provenance/);
+    await expect(page.locator('#b-pipeline')).toContainText('Requirement');
+    await expect(page.locator('#c-filters')).toContainText('Failures only');
+    await expect(page.locator('#c-count')).toHaveText(new RegExp(`^${evaluation.cases.length} of ${evaluation.cases.length} cases$`));
+    await expect(page.locator('#gate-panel')).toContainText('How the gate decides');
+    await expect(page.locator('#site-nav a[aria-current="page"]')).toHaveText('Results');
+    if (isMobile) await expect(page.locator('#menu')).toHaveAccessibleName('Open menu');
+    await page.locator('#lang').click();
+    await expect(page.locator('#titulo')).toHaveText('Resultados con procedencia');
+    await expect(page.locator('#c-filters')).toContainText('Solo fallos');
+  });
+
+  test('en inglés ninguna frase propia del config queda en español', async ({ page }) => {
+    await page.locator('#lang').click();
+    await expect(page.locator('#b-case h3')).not.toHaveText(data.project_b.case_study.title);
+    await expect(page.locator('#b-case')).not.toContainText(data.project_b.case_study.body);
+    await expect(page.locator('#bridge-panel')).not.toContainText(data.project_c.bridge.note);
+    for (const limit of data.limits as string[]) {
+      await expect(page.locator('#limits-list'), `sin traducir: ${limit}`).not.toContainText(limit);
+    }
+  });
+
+  test('el idioma elegido se recuerda al recargar', async ({ page }) => {
+    await page.locator('#lang').click();
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+    await expect(page.locator('#titulo')).toHaveText('Results with provenance');
+    await expect(page.locator('#b-runs .run-card')).toHaveCount(data.project_b.runs.length);
+  });
+
+  test.describe('navegador en inglés', () => {
+    test.use({ locale: 'en-US' });
+    test('arranca en inglés, con cifras en formato inglés', async ({ page }) => {
+      await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+      await expect(page.locator('#titulo')).toHaveText('Results with provenance');
+      await expect(page.locator('#c-summary')).toContainText('Pass rate');
+      await expect(page.locator('#c-summary')).toContainText(`${data.project_c.evaluations[0].pass_rate}%`);
+    });
+
+    test('sin violaciones de accesibilidad en inglés', async ({ page }) => {
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+        .analyze();
+      expect(results.violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
+    });
+  });
 });
